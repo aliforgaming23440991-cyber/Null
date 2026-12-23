@@ -1,0 +1,25 @@
+name: TotemOfNull
+version: 3.0.0
+main: dev.nullplugin.NullPlugin
+api-version: '1.21.11'
+softdepend: [Citizens]
+description: Curse-of-Vanishing totems become THE TOTEM OF NULL and command an army of anonymous Nulls.
+
+commands:
+  null:
+    description: Command your Nulls (hold THE TOTEM OF NULL).
+    usage: /null help
+    aliases: [nulls]
+    permission: totemofnull.use
+  grind:
+    description: Send your Nulls grinding.
+    usage: /grind [null name|all] [ore|diamond|item...] | /grind stop [name]
+    permission: totemofnull.use
+
+permissions:
+  totemofnull.use:
+    description: Use THE TOTEM OF NULL and its commands
+    default: true
+  totemofnull.admin:
+    description: Admin tools (/null admin ...)
+    default: op

@@ -1,0 +1,68 @@
+# ===== THE TOTEM OF NULL =====
+config-version: 2
+
+totem:
+  name: "THE TOTEM OF NULL"
+
+nulls:
+  max-per-totem: 50            # hard cap of Nulls per totem
+  token-cost: 11               # kill tokens per Null
+  diamond-cost: 50             # diamonds per Null
+  follow-distance: 4.0
+  teleport-distance: 40        # if further than this from the holder, they teleport to them
+  protect-radius: 14           # hostile mobs within this radius of the holder get attacked
+  orphan-despawn-seconds: 30   # nobody holds the totem for this long -> Nulls vanish (they come back when it is held again)
+  fall-damage-immunity: true   # Nulls never die from fall damage
+  lava-fire-safety-net: true   # on top of lava-avoiding pathing, lava/fire damage is cancelled
+  speed: 1.25
+  denied-materials: []         # materials that cannot be put in a Null's inventory (armor, swords, axes, pickaxes, mace are all allowed now)
+
+# Body of the Nulls.
+#  auto      = real player NPCs from the Citizens plugin if it is installed and works, otherwise the built-in body
+#  citizens  = same, prefer Citizens
+#  mannequin = never use Citizens (built-in Paper Mannequin body)
+body:
+  backend: auto
+
+# Skin of the Nulls. Pick ONE:
+#  texture/signature: the BLACK skin. Upload black_skin.png (shipped next to the jar) to mineskin.org
+#                     and paste the "value" into texture and the "signature" into signature.
+#  name: any Minecraft account name whose skin the Nulls should wear (used only if texture is empty).
+# Leave all empty for the default Steve skin.
+skin:
+  name: ""
+  texture: ""
+  signature: ""
+
+kills:
+  count-mob-kills: false             # by default only PLAYER kills give tokens
+  same-victim-cooldown-seconds: 600  # anti-farming: same victim only counts once per 10 min
+
+# Reaching this many kills on a totem summons an elite squad (Protection II armor, Sharpness II swords)
+squad:
+  kills-required: 11
+  size: 7
+  max-times: 1                 # how many times a totem can earn the squad (2 = at 11 AND 22 kills)
+
+grind:
+  scan-radius: 16             # how far a Null looks for the ore/block you told it to grind
+  scan-height: 10
+  mob-scan-radius: 20
+  mine-time-multiplier: 1.0    # 2.0 = twice as slow at mining
+  radius: 24
+  max-depth-below-surface: 4   # they stay on the surface / shallow cave mouths
+  keep-going-while-totem-in-inventory: false  # false = totem must be in main/off hand (your rule)
+  pickup-loot: true
+
+pvp:
+  wind-charge-cooldown-seconds: 6
+  eat-below-health-percent: 55
+  mace-without-wind-charge: true   # equip a given mace even if they have no wind charges
+
+work:
+  range: 40
+  max-blocks: 2048
+  max-width: 32
+  max-height: 32
+  max-depth: 8
+  blocks-per-cycle: 2
